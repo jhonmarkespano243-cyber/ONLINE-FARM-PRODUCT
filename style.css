@@ -1,0 +1,588 @@
+/* ========== 1. COLORS & SETTINGS
+   Change the brand colors here. Dark-mode colors are in the @media block below. ========== */
+:root {
+  --green-dark: #2f6430;
+  --orange: #e8601c;
+  --yellow: #f5c20f;
+  --olive: #6b8e23;
+  --page-bg: #f8e4e4;
+  --card-bg: #fff;
+  --text: #111;
+  --muted: #999;
+  --line: #ddd;
+  --mint: #98f5b8;
+  --outer-bg: #141414;
+  box-sizing: border-box;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --page-bg: #2a2020;
+    --card-bg: #1e1e1e;
+    --text: #f2f2f2;
+    --muted: #888;
+    --line: #444;
+    --mint: #1f4a30;
+  }
+}
+
+/* ========== 2. PAGE & PHONE FRAME
+   On phones the app fills the screen; on laptops it shows as a centered phone. ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html,body {
+  height: 100%;
+}
+body {
+  background: var(--outer-bg);
+  font-family: Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#app {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: min(100dvh,880px);
+  background: var(--page-bg);
+  overflow: hidden;
+  border-radius: 36px;
+  padding-top: env(safe-area-inset-top,0px);
+}
+@media(max-width:500px) {
+  #app {
+    height: 100dvh;
+    border-radius: 0;
+    max-width: none;
+  }
+}
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding-bottom: 110px;
+}
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+}
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ========== 3. HEADER, ICONS & SEARCH BAR ========== */
+.header {
+  background: var(--green-dark);
+  color: #fff;
+  border-radius: 0 0 40px 40px;
+  padding: 18px 20px 70px;
+}
+.header.olive {
+  background: var(--olive);
+  padding-bottom: 22px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: inherit;
+}
+.icon-btn svg,.nav-item svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  background: var(--orange);
+  color: #fff;
+  font-size: 11px;
+  border-radius: 9px;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid #ddd;
+  object-fit: cover;
+}
+.search-bar {
+  background: rgba(255,255,255,.15);
+  border-radius: 20px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 14px;
+}
+.search-bar input {
+  flex: 1;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  min-width: 0;
+}
+.search-bar input::placeholder {
+  color: #cfe3cf;
+}
+
+/* ========== 4. HOME SCREEN (yellow banner, orange buttons, headings) ========== */
+.banner {
+  background: var(--yellow);
+  color: #111;
+  margin: -48px 18px 0;
+  border-radius: 22px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 6px;
+  position: relative;
+}
+.banner h2 {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.banner img {
+  width: 100%;
+  border-radius: 12px;
+  align-self: center;
+}
+.banner .banner-links {
+  grid-column: 1/3;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.orange-btn {
+  flex: 1;
+  background: var(--orange);
+  color: #fff;
+  border-radius: 20px;
+  height: 52px;
+  font-weight: 700;
+}
+h3 {
+  font-size: 22px;
+  margin: 20px 18px 12px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0 18px;
+}
+
+/* ========== 5. PRODUCT CARDS & BUTTONS ========== */
+.product-card {
+  background: var(--card-bg);
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.product-card .img-wrap {
+  position: relative;
+}
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  cursor: pointer;
+}
+.product-card b {
+  font-size: 15px;
+  cursor: pointer;
+}
+.price {
+  color: #5ba233;
+  font-weight: 800;
+  font-size: 19px;
+}
+.price small {
+  font-size: 16px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.heart {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  color: #bbb;
+}
+.heart.on {
+  color: #d11;
+}
+.add-btn {
+  background: var(--orange);
+  color: #fff;
+  border-radius: 18px;
+  height: 40px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.add-btn:disabled {
+  background: #999;
+}
+
+/* ========== 6. BOTTOM NAVIGATION BAR ========== */
+.nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--card-bg);
+  border-radius: 30px 30px 0 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom,0px));
+  box-shadow: 0 -4px 20px #0002;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 2px;
+  padding: 2px 8px;
+  position: relative;
+}
+.nav-item.on {
+  color: var(--green-dark);
+}
+@media(prefers-color-scheme:dark) {
+  .nav-item.on {
+    color: #7fd47f;
+  }
+}
+
+/* ========== 7. PRODUCTS SCREEN (filters + green product area) ========== */
+.filters {
+  background: var(--card-bg);
+  border-radius: 22px;
+  margin: -48px 18px 0;
+  padding: 6px 16px;
+  position: relative;
+}
+.filters>div {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filters>div:last-child {
+  border: 0;
+}
+.chip {
+  color: #5ba233;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+.chip.on {
+  background: #5ba233;
+  color: #fff;
+}
+.product-area {
+  background: var(--mint);
+  border-radius: 40px 40px 0 0;
+  margin-top: -20px;
+  padding: 34px 0 20px;
+  min-height: 60%;
+}
+.small-btn {
+  background: var(--green-dark);
+  color: #fff;
+  border-radius: 16px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ========== 8. PRODUCT DETAIL SCREEN ========== */
+.detail-screen img.hero-img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  margin-top: -1px;
+}
+.sheet {
+  background: var(--card-bg);
+  margin-top: -30px;
+  border-radius: 36px 36px 0 0;
+  padding: 22px;
+  position: relative;
+  min-height: 420px;
+}
+.hero-img {
+  display: block;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qty button,.qty-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.qty .plus {
+  background: var(--green-dark);
+  color: #fff;
+  font-size: 20px;
+  border: 0;
+}
+.farm-pill {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 13px;
+  display: inline-flex;
+  gap: 10px;
+  cursor: pointer;
+}
+.tag {
+  display: inline-block;
+  background: #e9f4d8;
+  color: #2f6430;
+  border-radius: 14px;
+  padding: 5px 12px;
+  margin: 4px 6px 0 0;
+  font-size: 14px;
+}
+.main-btn {
+  background: var(--green-dark);
+  color: #fff;
+  border-radius: 30px;
+  height: 56px;
+  width: 100%;
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+.added-bubble {
+  position: absolute;
+  right: 50px;
+  bottom: -12px;
+  background: #d8ec2a;
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 16px;
+  display: none;
+  z-index: 2;
+}
+.added-bubble.show {
+  display: block;
+}
+
+/* ========== 9. LOGIN SCREEN ========== */
+.login-screen .login-banner {
+  height: 300px;
+  background-size: cover;
+  background-position: center top;
+}
+.login-screen .login-card {
+  background: var(--card-bg);
+  border-radius: 40px 40px 0 0;
+  margin-top: -50px;
+  padding: 0 28px 40px;
+  text-align: center;
+  position: relative;
+  min-height: 70%;
+}
+.login-screen .logo {
+  width: 84px;
+  height: 84px;
+  margin-top: -42px;
+  border-width: 5px;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 0 16px;
+  height: 50px;
+  margin-top: 14px;
+}
+.field input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: none;
+  min-width: 0;
+}
+.link-btn {
+  display: block;
+  margin: 10px auto;
+  font-size: 17px;
+}
+.link-btn b {
+  color: var(--orange);
+}
+.role-cards {
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  margin-top: 22px;
+}
+.role-cards button {
+  width: 130px;
+  height: 120px;
+  border-radius: 24px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px;
+}
+.role-cards img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ========== 10. CART, ORDERS, PROFILE & FARMERS LISTS ========== */
+.list-item {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 12px;
+  margin: 0 18px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.list-item img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.list-item .grow {
+  flex: 1;
+}
+.total-row {
+  margin: 10px 18px;
+  padding: 16px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ========== 11. POP-UP SHEETS & TOAST MESSAGES ========== */
+.modal {
+  position: absolute;
+  inset: 0;
+  background: #0008;
+  display: flex;
+  align-items: flex-end;
+  z-index: 20;
+}
+.modal>div {
+  background: var(--card-bg);
+  width: 100%;
+  border-radius: 30px 30px 0 0;
+  padding: 24px;
+  max-height: 85%;
+  overflow: auto;
+}
+#toast {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 30;
+  opacity: 0;
+  transition: .3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast.show {
+  opacity: 1;
+}
+.empty-msg {
+  text-align: center;
+  color: var(--muted);
+  padding: 50px 20px;
+}
+.profile-box {
+  text-align: center;
+  padding: 20px;
+}
+.profile-box .avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  font-weight: 800;
+  margin: 0 auto 10px;
+  color: #111;
+}
